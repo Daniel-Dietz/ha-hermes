@@ -1,9 +1,11 @@
 # Hermes Parcel Tracker
 
+<!-- ha-marketplace:exclude-start -->
 [![Release](https://img.shields.io/github/v/release/ha-parcel-integrations/ha-hermes.svg)](https://github.com/ha-parcel-integrations/ha-hermes/releases)
 [![Downloads](https://img.shields.io/github/downloads/ha-parcel-integrations/ha-hermes/total.svg)](https://github.com/ha-parcel-integrations/ha-hermes/releases)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://hacs.xyz)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<!-- ha-marketplace:exclude-end -->
 
 > 📦 Part of [**ha-parcel-integrations**](https://ha-parcel-integrations.github.io/), a family of package-tracking integrations for Home Assistant that all publish the same parcel format, statuses and events, so they plug into cross-carrier automations and the optional [Parcel Aggregator](https://github.com/ha-parcel-integrations/ha-parcel-aggregator). Browse the other carriers on the website.
 >
@@ -76,6 +78,7 @@ For tracking codes: Most codes are 14 digits; some carry a single leading letter
 - **Hermes account:** your Hermes account **username** and password. Note the
   username — the email address does not work as a login
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -90,6 +93,7 @@ Or click the button below to open it directly in the Marketplace:
 ### Manual
 
 Copy `custom_components/hermes` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -166,6 +170,10 @@ windows for active parcels — read-only, no extra API calls.
 
 A **Refresh** button entity forces an immediate poll, without waiting for the
 next scheduled poll.
+
+### Next expected update
+
+The diagnostic **Next expected update** timestamp estimates the next automatic refresh from the last successful retrieval and the current coordinator interval, including dynamic and overnight intervals. It is unknown before the first successful retrieval or when automatic polling is suspended. The `poll_paused` attribute distinguishes intentional suspension from an unknown estimate. A failed coordinator update makes the sensor unavailable. Scheduling delays, jitter and rate-limit retries may change the actual refresh time; consumers should allow a small grace period. The existing Last successful update sensor remains unchanged.
 
 ## Parcel status reference
 
