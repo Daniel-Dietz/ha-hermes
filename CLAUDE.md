@@ -168,3 +168,7 @@ not in this repo.
   real parcel has been seen on its way to a shop yet, so it reads 0 until then.
 - `next_delivery` skips a parcel whose window has ended; the calendar shows a
   whole-day window as an all-day event.
+
+## Next expected update diagnostic
+
+The diagnostic **Next expected update** sensor estimates the next automatic refresh from the last successful retrieval and the current coordinator interval. It follows dynamic schedules (including overnight quiet hours) and is unknown before the first successful retrieval or when automatic polling is suspended. The `poll_paused` attribute distinguishes intentional suspension from an unknown estimate. The sensor is unavailable when the coordinator reports a failed update. The estimate does not include every scheduling delay or rate-limit retry; allow a small grace period. The existing Last successful update sensor remains unchanged.
