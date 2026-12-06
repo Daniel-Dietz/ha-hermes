@@ -74,6 +74,7 @@ async def test_splits_active_and_delivered_and_survives_a_thin_element(hass):
     unknown = next(p for p in active if p["status"] == ParcelStatus.UNKNOWN)
     assert unknown["delivered"] is False
     assert coordinator.last_success_time is not None
+    assert coordinator.schedule_anchor == coordinator.last_success_time
 
 
 async def test_history_option_is_honoured(hass):

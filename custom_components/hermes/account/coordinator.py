@@ -77,6 +77,7 @@ class HermesAccountCoordinator(DataUpdateCoordinator[list[dict]]):
         self._cached_device_id: str | None = None
         self._delivered_codes: set[str] = set()
         self.last_success_time: datetime | None = None
+        self.schedule_anchor: datetime | None = None
         self.current_tier_minutes: int | None = MID_INTERVAL_MINUTES
 
     @property
@@ -169,4 +170,7 @@ class HermesAccountCoordinator(DataUpdateCoordinator[list[dict]]):
         self._known_delivery_times = snapshot_delivery_times(seen)
 
         self.last_success_time = datetime.now(UTC)
+        # Account polling uses a fixed interval; the successful inbox refresh
+        # also establishes the reference for that interval.
+        self.schedule_anchor = self.last_success_time
         return active

@@ -24,6 +24,7 @@ from custom_components.hermes.const import (
     STAGGER_MINUTES,
     ParcelStatus,
 )
+from custom_components.hermes.sensor import HermesNextUpdateSensor
 from custom_components.hermes.tracking.api import HermesApiError
 from custom_components.hermes.tracking.coordinator import (
     HermesCoordinator,
@@ -387,9 +388,21 @@ async def test_cache_only_poll_does_not_stamp_last_success(hass):
     stamp = coordinator.last_success_time
     assert stamp is not None
 
+    # Simulate the morning refresh after the overnight quiet window. The
+    # last successful retrieval remains unchanged even though scheduling moves.
+    morning = datetime(2026, 12, 7, 6, 0, tzinfo=UTC)
     client.async_get_parcel.side_effect = HermesApiError("HTTP 500")
-    await coordinator._async_update_data()  # served from cache
+    with patch(
+        "custom_components.hermes.tracking.coordinator.dt_util.now",
+        return_value=morning,
+    ):
+        await coordinator._async_update_data()  # served from cache
     assert coordinator.last_success_time == stamp
+    assert coordinator.schedule_anchor == morning
+    assert coordinator.update_interval is not None
+    sensor = HermesNextUpdateSensor(coordinator, entry)
+    assert sensor.native_value == morning + coordinator.update_interval
+    assert sensor.native_value > morning
 
 
 async def test_delivered_code_skipped_from_fetch(hass):
@@ -666,6 +679,7 @@ async def test_failed_poll_drops_the_overnight_interval(hass):
     assert coordinator.update_interval <= timedelta(
         minutes=MID_INTERVAL_MINUTES + STAGGER_MINUTES
     )
+    assert coordinator.schedule_anchor == noon
 
 
 async def test_a_parcel_the_delivered_list_leaves_out_still_fires_delivered(hass):
