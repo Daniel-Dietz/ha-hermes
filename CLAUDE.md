@@ -7,6 +7,10 @@ HACS; not part of HA core. One carrier in the
 notes* is suite-wide; when in doubt check the template or a sibling repo.
 Tracking codes or a Hermes account. No DTO layer.
 
+This downstream fork maintains the Next expected update diagnostic. Its manifest
+documentation and issue-tracker URLs point to Daniel-Dietz/ha-hermes, which owns
+these changes; the upstream suite and release links retain their attribution.
+
 ## Shared conventions — fetch when relevant
 
 Suite-wide rules live in
