@@ -1,5 +1,7 @@
 # Hermes Parcel Tracker
 
+This fork maintains the **Next expected update** diagnostic changes. Report issues with this build through the [fork issue tracker](https://github.com/Daniel-Dietz/ha-hermes/issues). The [upstream project](https://github.com/ha-parcel-integrations/ha-hermes) continues to publish its own releases.
+
 [![Release](https://img.shields.io/github/v/release/ha-parcel-integrations/ha-hermes.svg)](https://github.com/ha-parcel-integrations/ha-hermes/releases)
 [![Downloads](https://img.shields.io/github/downloads/ha-parcel-integrations/ha-hermes/total.svg)](https://github.com/ha-parcel-integrations/ha-hermes/releases)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://hacs.xyz)
@@ -259,3 +261,7 @@ submitting a large change.
 ## License
 
 [MIT](LICENSE)
+
+### Poll schedule diagnostics
+
+The diagnostic **Next expected update** sensor estimates the next automatic refresh from the latest scheduling calculation and the current coordinator interval. It follows dynamic schedules (including overnight quiet hours and cache-only polls) and is unknown before scheduling is established or when automatic polling is suspended. Cached responses never advance the independent last-successful-retrieval timestamp. The `poll_paused` attribute distinguishes intentional suspension from an unknown estimate. The sensor is unavailable when the coordinator reports a failed update. The estimate does not include every scheduling delay or rate-limit retry; allow a small grace period. The existing Last successful update sensor remains unchanged.

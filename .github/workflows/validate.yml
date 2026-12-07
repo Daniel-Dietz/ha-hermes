@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feat/publish-poll-contract
   pull_request:
   schedule:
     - cron: "0 0 * * *"
@@ -14,6 +15,6 @@ permissions:
 
 jobs:
   validate:
-    uses: ha-parcel-integrations/.github/.github/workflows/carrier-validate.yml@main
+    uses: ha-parcel-integrations/.github/.github/workflows/carrier-validate.yml@8c5fa384d7d3844cb98360dc79dd2d88df740d91
     with:
       domain: hermes

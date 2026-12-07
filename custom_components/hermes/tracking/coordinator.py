@@ -183,6 +183,8 @@ class HermesCoordinator(DataUpdateCoordinator[list[dict]]):
         self._cached_device_id: str | None = None
         # Timestamp of the last successful poll (diagnostic sensor).
         self.last_success_time: datetime | None = None
+        # A cache-only poll reschedules without confirming a fresh retrieval.
+        self.schedule_anchor: datetime | None = None
         # Last tier computed by _hottest_tier_minutes — surfaced in
         # diagnostics; ``None`` before the first refresh and whenever polling
         # is fully suspended (nothing tracked, or everything delivered).
@@ -257,6 +259,7 @@ class HermesCoordinator(DataUpdateCoordinator[list[dict]]):
                 tier if tier is not None else MID_INTERVAL_MINUTES,
                 self.config_entry.entry_id,
             )
+            self.schedule_anchor = dt_util.as_utc(now)
             raise
 
     async def _async_poll(self) -> list[dict]:
@@ -366,6 +369,7 @@ class HermesCoordinator(DataUpdateCoordinator[list[dict]]):
         self.update_interval = _next_update_interval(
             now, self._current_tier_minutes, self.config_entry.entry_id
         )
+        self.schedule_anchor = dt_util.as_utc(now)
         return normalized_active
 
     def _fire_change_events(self, parcels: list[dict]) -> None:

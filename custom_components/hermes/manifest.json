@@ -6,11 +6,11 @@
     "@peter-mdf"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/ha-parcel-integrations/ha-hermes",
+  "documentation": "https://github.com/Daniel-Dietz/ha-hermes",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/ha-parcel-integrations/ha-hermes/issues",
+  "issue_tracker": "https://github.com/Daniel-Dietz/ha-hermes/issues",
   "quality_scale": "silver",
   "requirements": [],
-  "version": "2.1.1"
+  "version": "2.2.0b1"
 }
